@@ -1,0 +1,112 @@
+/* The download page (D153): light and dark follow the visitor's setting (D149). */
+:root {
+  color-scheme: light dark;
+  --bg: #fbfaf7;
+  --text: #1f2328;
+  --muted: #5b6168;
+  --card: #ffffff;
+  --line: #e3e0d8;
+  --accent: #3b6d4a;
+  --accent-text: #ffffff;
+  --mark: #fff3bf;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16181b;
+    --text: #e8e6e1;
+    --muted: #a3a8ae;
+    --card: #1f2226;
+    --line: #33373c;
+    --accent: #7fc495;
+    --accent-text: #10251a;
+    --mark: #5c4a10;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    16px/1.55 system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+}
+
+main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 2rem;
+}
+
+h1 {
+  font-size: 2rem;
+  margin: 0 0 0.25rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin: 2rem 0 0.5rem;
+}
+
+p,
+li {
+  color: var(--text);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.6rem;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button[aria-disabled='true'] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 0.5rem 1.25rem;
+  margin: 1rem 0;
+}
+
+a {
+  color: var(--accent);
+}
+
+mark.blank {
+  background: var(--mark);
+  color: var(--text);
+  padding: 0 0.2rem;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  margin-top: 3rem;
+  padding-top: 1rem;
+  font-size: 0.9rem;
+}
